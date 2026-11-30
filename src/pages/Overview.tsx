@@ -48,7 +48,7 @@ export const Overview: React.FC<OverviewProps> = ({
             SECURITY OPERATIONS COMMAND
           </h1>
           <p className="text-xs text-zinc-400 font-mono mt-0.5">
-            Real-time telemetry aggregation & deterministic threat correlation
+            SENTINELX LITE — From Raw Security Logs to Evidence-Driven Incident Investigation
           </p>
         </div>
         <div className="flex items-center gap-3">
