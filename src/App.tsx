@@ -91,11 +91,12 @@ export function App() {
     reader.readAsText(file);
   };
 
-  // Update Incident Status upon analyst decision (Mark True Positive, False Positive, Escalate, Resolve)
+  // Update Incident Status upon analyst decision (Mark True Positive, False Positive, Escalate, Resolve, Needs More Investigation)
   const handleUpdateIncidentStatus = (
     incidentId: string,
     status: IncidentStatus,
-    _decision: AnalystDecision
+    decision: AnalystDecision,
+    reason?: string
   ) => {
     setEngineResult((prev) => {
       // Find related alert IDs for this incident
@@ -108,6 +109,13 @@ export function App() {
             ...inc,
             status,
             updatedAt: new Date().toISOString(),
+            analystNotes: reason || inc.analystNotes,
+            analystClassification: {
+              decision,
+              reason,
+              decidedAt: new Date().toISOString(),
+              analystId: 'SEC_ANALYST_01',
+            },
           };
         }
         return inc;
@@ -225,6 +233,8 @@ export function App() {
               onSelectIncident={setSelectedIncidentId}
               onNavigate={setActiveTab}
               onInspectEvent={handleInspectEventAndNavigate}
+              onUpdateIncidentStatus={handleUpdateIncidentStatus}
+              rawEvents={engineResult.events}
             />
           )}
 

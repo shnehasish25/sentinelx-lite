@@ -13,6 +13,8 @@ import {
   Server,
   User,
   Globe,
+  HelpCircle,
+  MessageSquare,
 } from 'lucide-react';
 import { SeverityBadge, StatusBadge } from '../components/Badge';
 import { SecurityIncident, AnalystDecision, IncidentStatus } from '../security/security-types';
@@ -29,7 +31,12 @@ interface ActionLogEntry {
 interface ResponseCenterProps {
   incidents: SecurityIncident[];
   selectedIncidentId?: string | null;
-  onUpdateIncidentStatus: (incidentId: string, status: IncidentStatus, decision: AnalystDecision) => void;
+  onUpdateIncidentStatus: (
+    incidentId: string,
+    status: IncidentStatus,
+    decision: AnalystDecision,
+    reason?: string
+  ) => void;
   onSelectIncident?: (incidentId: string) => void;
 }
 
@@ -44,6 +51,14 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
   );
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   
+  // Pending decision dialog state
+  const [decisionModal, setDecisionModal] = useState<{
+    decision: AnalystDecision;
+    status: IncidentStatus;
+    label: string;
+  } | null>(null);
+  const [analystReasonText, setAnalystReasonText] = useState<string>('');
+
   // Containment switches state
   const [containmentState, setContainmentState] = useState<Record<string, boolean>>({
     lock_user: false,
@@ -73,28 +88,48 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
 
   const activeIncident = incidents.find((i) => i.id === activeId) || incidents[0];
 
-  const handleDecision = (decision: AnalystDecision, targetStatus: IncidentStatus) => {
+  const triggerDecisionFlow = (decision: AnalystDecision, targetStatus: IncidentStatus, label: string) => {
+    // If False Positive or Needs More Investigation, require/suggest notes
+    if (decision === 'FALSE_POSITIVE' || decision === 'NEEDS_MORE_INVESTIGATION') {
+      setDecisionModal({ decision, status: targetStatus, label });
+      setAnalystReasonText('');
+    } else {
+      executeDecision(decision, targetStatus, undefined);
+    }
+  };
+
+  const executeDecision = (
+    decision: AnalystDecision,
+    targetStatus: IncidentStatus,
+    reason?: string
+  ) => {
     if (!activeIncident) return;
 
-    onUpdateIncidentStatus(activeIncident.id, targetStatus, decision);
+    onUpdateIncidentStatus(activeIncident.id, targetStatus, decision, reason);
 
     const logEntry: ActionLogEntry = {
       id: `LOG-${Date.now()}`,
       timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC',
       incidentId: activeIncident.id,
-      action: `Incident flagged as ${decision.replace('_', ' ')} (Status: ${targetStatus})`,
+      action: `Incident classified as ${decision.replace(/_/g, ' ')} (Status: ${targetStatus})${
+        reason ? ` — Note: ${reason}` : ''
+      }`,
       analyst: 'SEC_ANALYST_01',
+      notes: reason,
     };
 
     setActionLogs((prev) => [logEntry, ...prev]);
 
     setFeedbackMessage(
-      `Incident ${activeIncident.id} updated: Decision [${decision.replace('_', ' ')}] recorded and status changed to ${targetStatus}.`
+      `Incident ${activeIncident.id} updated: Decision [${decision.replace(/_/g, ' ')}] recorded.`
     );
+
+    setDecisionModal(null);
+    setAnalystReasonText('');
 
     setTimeout(() => {
       setFeedbackMessage(null);
-    }, 4000);
+    }, 4500);
   };
 
   const toggleContainment = (key: string, label: string) => {
@@ -191,7 +226,7 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
         {/* Analyst Decision Buttons */}
         <div className="flex items-center gap-2 flex-wrap">
           <button
-            onClick={() => handleDecision('TRUE_POSITIVE', 'INVESTIGATING')}
+            onClick={() => triggerDecisionFlow('TRUE_POSITIVE', 'INVESTIGATING', 'True Positive')}
             className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition"
           >
             <CheckCircle2 className="w-4 h-4" />
@@ -199,15 +234,23 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
           </button>
 
           <button
-            onClick={() => handleDecision('FALSE_POSITIVE', 'FALSE_POSITIVE')}
-            className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-750 border-zinc-800 transition"
+            onClick={() => triggerDecisionFlow('NEEDS_MORE_INVESTIGATION', 'INVESTIGATING', 'Needs More Investigation')}
+            className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 transition"
+          >
+            <HelpCircle className="w-4 h-4 text-blue-400" />
+            <span>Needs More Investigation</span>
+          </button>
+
+          <button
+            onClick={() => triggerDecisionFlow('FALSE_POSITIVE', 'FALSE_POSITIVE', 'False Positive')}
+            className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-zinc-900 hover:bg-zinc-850 text-zinc-300 border border-zinc-750 transition"
           >
             <XCircle className="w-4 h-4 text-zinc-400" />
             <span>Mark False Positive</span>
           </button>
 
           <button
-            onClick={() => handleDecision('ESCALATE', 'ESCALATED')}
+            onClick={() => triggerDecisionFlow('ESCALATE', 'ESCALATED', 'Escalate Incident')}
             className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 transition"
           >
             <AlertOctagon className="w-4 h-4 text-purple-400" />
@@ -215,7 +258,7 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
           </button>
 
           <button
-            onClick={() => handleDecision('RESOLVE', 'RESOLVED')}
+            onClick={() => triggerDecisionFlow('RESOLVE', 'RESOLVED', 'Resolve Incident')}
             className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition"
           >
             <Check className="w-4 h-4 text-emerald-400" />
@@ -223,6 +266,85 @@ export const ResponseCenter: React.FC<ResponseCenterProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Active Analyst Classification Banner if set */}
+      {activeIncident.analystClassification && (
+        <div className="p-3.5 rounded border border-blue-900/40 bg-blue-950/20 text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-blue-400 shrink-0" />
+            <span className="text-zinc-300">
+              Analyst Verdict:{' '}
+              <strong className="text-blue-300 uppercase">
+                {activeIncident.analystClassification.decision.replace(/_/g, ' ')}
+              </strong>
+              {activeIncident.analystClassification.reason && (
+                <span className="text-zinc-400"> — "{activeIncident.analystClassification.reason}"</span>
+              )}
+            </span>
+          </div>
+          <span className="text-[10px] text-zinc-500 shrink-0">
+            Recorded by {activeIncident.analystClassification.analystId} at{' '}
+            {activeIncident.analystClassification.decidedAt.slice(11, 19)} UTC
+          </span>
+        </div>
+      )}
+
+      {/* Reason Dialog Modal */}
+      {decisionModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#09090b] border border-zinc-700 rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl font-mono">
+            <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+              <h3 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                Record Determination: {decisionModal.label}
+              </h3>
+              <button
+                onClick={() => setDecisionModal(null)}
+                className="text-zinc-500 hover:text-zinc-300 text-xs"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs text-zinc-300 block">
+                Analyst Justification / Context Notes:
+              </label>
+              <textarea
+                value={analystReasonText}
+                onChange={(e) => setAnalystReasonText(e.target.value)}
+                placeholder="e.g., Confirmed with user that activity was an authorized test / Awaiting out-of-band verification from employee..."
+                rows={3}
+                className="w-full bg-black border border-zinc-700 rounded p-2 text-xs text-zinc-100 focus:outline-none focus:border-blue-500"
+              />
+              <p className="text-[10px] text-zinc-500">
+                Analyst decisions and justification notes are logged separately as administrative verdicts and do not mutate raw security event logs.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">
+              <button
+                onClick={() => setDecisionModal(null)}
+                className="px-3 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-300 border border-zinc-800"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() =>
+                  executeDecision(
+                    decisionModal.decision,
+                    decisionModal.status,
+                    analystReasonText.trim() || undefined
+                  )
+                }
+                className="px-4 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow"
+              >
+                Confirm & Record
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Containment Playbooks & Active Measures */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -1,12 +1,16 @@
 [
   {
     "id": "EVT-1001",
-    "timestamp": "2026-11-30T09:12:15Z",
+    "event_id": "EVT-1001",
+    "timestamp": "2026-11-30T09:10:00Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
     "severity": "LOW",
     "username": "alex.chen",
     "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "AUTH-SRV-01",
     "details": {
       "authProtocol": "Kerberos",
@@ -14,16 +18,21 @@
       "attemptCount": 1,
       "geoCountry": "RO"
     },
+    "description": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)",
     "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
   },
   {
     "id": "EVT-1002",
-    "timestamp": "2026-11-30T09:12:18Z",
+    "event_id": "EVT-1002",
+    "timestamp": "2026-11-30T09:10:15Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
     "severity": "LOW",
     "username": "alex.chen",
     "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "AUTH-SRV-01",
     "details": {
       "authProtocol": "Kerberos",
@@ -31,16 +40,21 @@
       "attemptCount": 2,
       "geoCountry": "RO"
     },
+    "description": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)",
     "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
   },
   {
     "id": "EVT-1003",
-    "timestamp": "2026-11-30T09:12:22Z",
+    "event_id": "EVT-1003",
+    "timestamp": "2026-11-30T09:10:30Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
     "severity": "MEDIUM",
     "username": "alex.chen",
     "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "AUTH-SRV-01",
     "details": {
       "authProtocol": "Kerberos",
@@ -48,16 +62,21 @@
       "attemptCount": 3,
       "geoCountry": "RO"
     },
-    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (ThresholdExceeded)"
+    "description": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)",
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
   },
   {
     "id": "EVT-1004",
-    "timestamp": "2026-11-30T09:12:25Z",
+    "event_id": "EVT-1004",
+    "timestamp": "2026-11-30T09:10:45Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
     "severity": "MEDIUM",
     "username": "alex.chen",
     "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "AUTH-SRV-01",
     "details": {
       "authProtocol": "Kerberos",
@@ -65,213 +84,190 @@
       "attemptCount": 4,
       "geoCountry": "RO"
     },
-    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BruteForceSignature)"
+    "description": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)",
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
   },
   {
     "id": "EVT-1005",
-    "timestamp": "2026-11-30T09:13:02Z",
+    "event_id": "EVT-1005",
+    "timestamp": "2026-11-30T09:11:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
+    "severity": "MEDIUM",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "failureReason": "ThresholdExceeded",
+      "attemptCount": 5,
+      "geoCountry": "RO"
+    },
+    "description": "Authentication threshold exceeded for user alex.chen via Kerberos from 185.220.101.5",
+    "rawMessage": "Authentication threshold exceeded for user alex.chen via Kerberos from 185.220.101.5"
+  },
+  {
+    "id": "EVT-1006",
+    "event_id": "EVT-1006",
+    "timestamp": "2026-11-30T09:11:45Z",
     "category": "AUTHENTICATION",
     "eventType": "SuccessfulLogin",
+    "action": "logon_success",
+    "status": "success",
     "severity": "HIGH",
     "username": "alex.chen",
     "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "AUTH-SRV-01",
     "details": {
       "authProtocol": "Kerberos",
       "mfaBypassed": true,
-      "clientOS": "Unknown/Linux",
+      "clientOS": "Linux",
       "geoCountry": "RO"
     },
-    "rawMessage": "Successful authentication for user alex.chen after multiple failed attempts from 185.220.101.5"
-  },
-  {
-    "id": "EVT-1006",
-    "timestamp": "2026-11-30T09:14:10Z",
-    "category": "NETWORK_TRAFFIC",
-    "eventType": "SuspiciousRemoteSession",
-    "severity": "HIGH",
-    "username": "alex.chen",
-    "sourceIp": "185.220.101.5",
-    "destinationIp": "10.0.4.15",
-    "hostname": "WKS-FIN-04",
-    "details": {
-      "protocol": "RDP",
-      "port": 3389,
-      "sessionType": "RemoteInteractive"
-    },
-    "rawMessage": "Inbound RDP session established from external IP 185.220.101.5 to workstation WKS-FIN-04 (alex.chen)"
+    "description": "Successful authentication for user alex.chen after repeated failures from 185.220.101.5",
+    "rawMessage": "Successful authentication for user alex.chen after repeated failures from 185.220.101.5"
   },
   {
     "id": "EVT-1007",
-    "timestamp": "2026-11-30T09:15:45Z",
-    "category": "PROCESS_EXECUTION",
-    "eventType": "SuspiciousProcessSpawn",
+    "event_id": "EVT-1007",
+    "event_code": "4728",
+    "timestamp": "2026-11-30T09:13:20Z",
+    "category": "PRIVILEGE_USE",
+    "eventType": "PrivilegeEscalation",
+    "action": "GroupMembershipModification",
+    "status": "success",
     "severity": "CRITICAL",
     "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
-    "hostname": "WKS-FIN-04",
+    "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
+    "hostname": "DC-CORE-01",
     "details": {
-      "parentProcess": "explorer.exe",
-      "processName": "powershell.exe",
-      "commandLine": "powershell.exe -NoP -NonI -W Hidden -Exec Bypass -Enc JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0...",
-      "processId": 4892,
-      "integrityLevel": "Medium"
+      "eventCode": "4728",
+      "caller": "alex.chen",
+      "targetAccount": "alex.chen",
+      "targetGroup": "Domain Admins",
+      "elevatedPrivileges": ["SeDebugPrivilege", "SeTcbPrivilege"]
     },
-    "rawMessage": "Suspicious hidden encoded PowerShell execution detected on WKS-FIN-04 parented by explorer.exe"
+    "description": "User alex.chen added to high-privilege group Domain Admins on Primary Domain Controller DC-CORE-01",
+    "rawMessage": "User alex.chen added to high-privilege group Domain Admins on Primary Domain Controller DC-CORE-01"
   },
   {
     "id": "EVT-1008",
-    "timestamp": "2026-11-30T09:16:30Z",
+    "event_id": "EVT-1008",
+    "timestamp": "2026-11-30T09:15:10Z",
     "category": "PROCESS_EXECUTION",
     "eventType": "CredentialAccessAttempt",
+    "action": "ProcessDump",
+    "status": "success",
     "severity": "CRITICAL",
     "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
-    "hostname": "WKS-FIN-04",
+    "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
+    "hostname": "DC-CORE-01",
     "details": {
       "targetProcess": "lsass.exe",
       "toolName": "procdump64.exe",
       "commandLine": "procdump64.exe -ma lsass.exe C:\\ProgramData\\lsass.dmp",
-      "grantedAccess": "0x1FFFFF"
+      "resource": "lsass.exe memory"
     },
-    "rawMessage": "Memory dump of lsass.exe initiated by procdump64.exe under alex.chen context on WKS-FIN-04"
+    "description": "Memory dump of lsass.exe initiated by procdump64.exe under alex.chen context on DC-CORE-01",
+    "rawMessage": "Memory dump of lsass.exe initiated by procdump64.exe under alex.chen context on DC-CORE-01"
   },
   {
     "id": "EVT-1009",
-    "timestamp": "2026-11-30T09:17:15Z",
-    "category": "PRIVILEGE_USE",
-    "eventType": "PrivilegeEscalation",
-    "severity": "CRITICAL",
-    "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
-    "hostname": "DC-CORE-01",
-    "details": {
-      "targetGroup": "Domain Admins",
-      "elevatedPrivileges": ["SeDebugPrivilege", "SeTcbPrivilege", "SeBackupPrivilege"],
-      "action": "GroupMembershipModification"
-    },
-    "rawMessage": "User alex.chen added to high-privilege group Domain Admins on Primary Domain Controller DC-CORE-01"
-  },
-  {
-    "id": "EVT-1010",
-    "timestamp": "2026-11-30T09:18:22Z",
-    "category": "NETWORK_TRAFFIC",
-    "eventType": "C2BeaconDetected",
-    "severity": "CRITICAL",
-    "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
-    "destinationIp": "194.26.29.112",
-    "hostname": "WKS-FIN-04",
-    "details": {
-      "destinationPort": 8443,
-      "trafficProfile": "Sliver/CobaltStrike HTTP Beacon",
-      "beaconIntervalSec": 45,
-      "bytesSent": 34820,
-      "bytesReceived": 1024
-    },
-    "rawMessage": "Periodic encrypted beacon detected from 10.0.4.15 to known C2 server 194.26.29.112:8443"
-  },
-  {
-    "id": "EVT-1011",
-    "timestamp": "2026-11-30T09:19:05Z",
+    "event_id": "EVT-1009",
+    "timestamp": "2026-11-30T09:15:40Z",
     "category": "FILE_INTEGRITY",
     "eventType": "DefenseEvasion",
+    "action": "ShadowCopyDeletion",
+    "status": "success",
     "severity": "CRITICAL",
     "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
+    "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "DC-CORE-01",
     "details": {
       "commandLine": "vssadmin.exe delete shadows /all /quiet",
-      "targetService": "Volume Shadow Copy Service",
+      "resource": "Volume Shadow Copies",
       "impact": "RansomwarePrep"
     },
+    "description": "Volume shadow copies purged via vssadmin.exe /all /quiet on DC-CORE-01",
     "rawMessage": "Volume shadow copies purged via vssadmin.exe /all /quiet on DC-CORE-01"
   },
   {
-    "id": "EVT-1012",
-    "timestamp": "2026-11-30T09:19:40Z",
+    "id": "EVT-1010",
+    "event_id": "EVT-1010",
+    "timestamp": "2026-11-30T09:16:15Z",
     "category": "FILE_INTEGRITY",
     "eventType": "MassFileModification",
+    "action": "FileEncryption",
+    "status": "success",
     "severity": "CRITICAL",
     "username": "alex.chen",
-    "sourceIp": "10.0.4.15",
+    "sourceIp": "185.220.101.5",
+    "source_ip": "185.220.101.5",
     "hostname": "FS-SHARED-02",
     "details": {
       "filesAltered": 412,
       "extensionAppended": ".sentinellock",
-      "path": "D:\\Shares\\Accounting\\*",
+      "resource": "D:\\Shares\\Accounting\\*",
       "entropyScore": 7.98
     },
+    "description": "Mass high-entropy file rewrite in D:\\Shares\\Accounting (412 files renamed to .sentinellock)",
     "rawMessage": "Mass high-entropy file rewrite in D:\\Shares\\Accounting (412 files renamed to .sentinellock)"
   },
   {
     "id": "EVT-2001",
-    "timestamp": "2026-11-30T08:45:00Z",
-    "category": "CLOUD_AUDIT",
-    "eventType": "IAMPolicyAltered",
-    "severity": "HIGH",
-    "username": "dev-deployer-svc",
-    "sourceIp": "45.134.225.8",
-    "hostname": "AWS-PROD-US-EAST-1",
-    "details": {
-      "action": "AttachRolePolicy",
-      "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
-      "role": "ecsTaskExecutionRole"
-    },
-    "rawMessage": "AdministratorAccess policy attached to ecsTaskExecutionRole by dev-deployer-svc from unapproved IP"
-  },
-  {
-    "id": "EVT-2002",
-    "timestamp": "2026-11-30T08:47:12Z",
-    "category": "CLOUD_AUDIT",
-    "eventType": "S3BucketPublicExposed",
-    "severity": "HIGH",
-    "username": "dev-deployer-svc",
-    "sourceIp": "45.134.225.8",
-    "hostname": "AWS-PROD-US-EAST-1",
-    "details": {
-      "bucketName": "sentinelx-customer-backups-2026",
-      "acl": "public-read-write"
-    },
-    "rawMessage": "S3 Bucket policy updated to allow public read/write on sentinelx-customer-backups-2026"
-  },
-  {
-    "id": "EVT-3001",
-    "timestamp": "2026-11-30T07:15:00Z",
+    "event_id": "EVT-2001",
+    "timestamp": "2026-11-30T08:00:10Z",
     "category": "AUTHENTICATION",
     "eventType": "SuccessfulLogin",
+    "action": "sso_auth",
+    "status": "success",
     "severity": "INFORMATIONAL",
     "username": "sarah.connor",
     "sourceIp": "10.0.1.20",
+    "source_ip": "10.0.1.20",
     "hostname": "WKS-ENG-12",
     "details": {
-      "authProtocol": "SAML2.0",
       "idp": "Okta",
       "mfaVerified": true
     },
-    "rawMessage": "Standard single sign-on authentication OK for sarah.connor from corporate subnet 10.0.1.20"
+    "description": "Okta SSO authentication verified for sarah.connor from corporate IP 10.0.1.20",
+    "rawMessage": "Okta SSO authentication verified for sarah.connor from corporate IP 10.0.1.20"
   },
   {
-    "id": "EVT-3002",
-    "timestamp": "2026-11-30T07:30:10Z",
+    "id": "EVT-2002",
+    "event_id": "EVT-2002",
+    "timestamp": "2026-11-30T08:05:00Z",
     "category": "PROCESS_EXECUTION",
     "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
     "severity": "INFORMATIONAL",
     "username": "sarah.connor",
     "sourceIp": "10.0.1.20",
+    "source_ip": "10.0.1.20",
     "hostname": "WKS-ENG-12",
     "details": {
       "processName": "code.exe",
-      "parentProcess": "explorer.exe",
       "commandLine": "code.exe ."
     },
-    "rawMessage": "VS Code launched by sarah.connor on WKS-ENG-12"
+    "description": "Visual Studio Code opened by sarah.connor",
+    "rawMessage": "Visual Studio Code opened by sarah.connor"
   },
   {
-    "id": "EVT-3003",
-    "timestamp": "2026-11-30T08:00:22Z",
+    "id": "EVT-2003",
+    "event_id": "EVT-2003",
+    "timestamp": "2026-11-30T08:12:30Z",
     "category": "NETWORK_TRAFFIC",
     "eventType": "OutboundHTTP",
+    "action": "network_connect",
+    "status": "success",
     "severity": "INFORMATIONAL",
     "username": "sarah.connor",
     "sourceIp": "10.0.1.20",
@@ -281,70 +277,739 @@
       "destinationDomain": "github.com",
       "port": 443
     },
+    "description": "HTTPS connection established to github.com (140.82.121.4:443)",
     "rawMessage": "HTTPS connection established to github.com (140.82.121.4:443)"
   },
   {
-    "id": "EVT-4001",
-    "timestamp": "2026-11-30T09:35:10Z",
+    "id": "EVT-2004",
+    "event_id": "EVT-2004",
+    "timestamp": "2026-11-30T08:30:15Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "sarah.connor",
+    "sourceIp": "10.0.1.20",
+    "source_ip": "10.0.1.20",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "processName": "git.exe",
+      "commandLine": "git.exe pull origin main"
+    },
+    "description": "Git pull origin main executed by sarah.connor",
+    "rawMessage": "Git pull origin main executed by sarah.connor"
+  },
+  {
+    "id": "EVT-2005",
+    "event_id": "EVT-2005",
+    "timestamp": "2026-11-30T08:45:00Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
     "severity": "LOW",
-    "username": "root",
-    "sourceIp": "103.251.167.20",
-    "hostname": "BASTION-EXT-01",
+    "username": "admin-support",
+    "sourceIp": "10.0.2.55",
+    "source_ip": "10.0.2.55",
+    "hostname": "JUMP-SRV-01",
     "details": {
-      "authProtocol": "SSH",
-      "keyFingerprint": "invalid",
-      "port": 22
+      "failureReason": "BadPassword",
+      "attemptCount": 1
     },
-    "rawMessage": "SSH password login rejected for root from 103.251.167.20 (PermitRootLogin=no)"
+    "description": "Password mistyped by admin-support on internal jump box JUMP-SRV-01",
+    "rawMessage": "Password mistyped by admin-support on internal jump box JUMP-SRV-01"
+  },
+  {
+    "id": "EVT-2006",
+    "event_id": "EVT-2006",
+    "timestamp": "2026-11-30T08:45:20Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "action": "logon_failed",
+    "status": "failure",
+    "severity": "LOW",
+    "username": "admin-support",
+    "sourceIp": "10.0.2.55",
+    "source_ip": "10.0.2.55",
+    "hostname": "JUMP-SRV-01",
+    "details": {
+      "failureReason": "BadPassword",
+      "attemptCount": 2
+    },
+    "description": "Second password mistype by admin-support",
+    "rawMessage": "Second password mistype by admin-support"
+  },
+  {
+    "id": "EVT-2007",
+    "event_id": "EVT-2007",
+    "timestamp": "2026-11-30T08:46:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "logon_success",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "admin-support",
+    "sourceIp": "10.0.2.55",
+    "source_ip": "10.0.2.55",
+    "hostname": "JUMP-SRV-01",
+    "details": {
+      "mfaVerified": true,
+      "attemptCount": 3
+    },
+    "description": "Successful MFA login for admin-support after 2 typos (benign, below 3 failure threshold)",
+    "rawMessage": "Successful MFA login for admin-support after 2 typos (benign, below 3 failure threshold)"
+  },
+  {
+    "id": "EVT-3001",
+    "event_id": "EVT-3001",
+    "timestamp": "2026-11-30T07:00:00Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "CloudBackupSnapshot",
+    "action": "backup_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "backup-agent",
+    "sourceIp": "10.0.99.10",
+    "source_ip": "10.0.99.10",
+    "hostname": "AWS-BACKUP-VAULT",
+    "details": {
+      "snapshotId": "snap-048291f0",
+      "status": "completed"
+    },
+    "description": "Automated snapshot verified by backup-agent",
+    "rawMessage": "Automated snapshot verified by backup-agent"
+  },
+  {
+    "id": "EVT-3002",
+    "event_id": "EVT-3002",
+    "timestamp": "2026-11-30T07:15:20Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ScheduledTaskExecution",
+    "action": "task_run",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "127.0.0.1",
+    "source_ip": "127.0.0.1",
+    "hostname": "DC-CORE-01",
+    "details": {
+      "taskName": "\\Microsoft\\Windows\\Time Synchronization\\SynchronizeTime"
+    },
+    "description": "Windows NTP time synchronization ran normally",
+    "rawMessage": "Windows NTP time synchronization ran normally"
+  },
+  {
+    "id": "EVT-3003",
+    "event_id": "EVT-3003",
+    "timestamp": "2026-11-30T07:30:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "DNSQuery",
+    "action": "dns_lookup",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "10.0.1.20",
+    "source_ip": "10.0.1.20",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "query": "registry.npmjs.org",
+      "recordType": "A"
+    },
+    "description": "Standard DNS resolution query for registry.npmjs.org",
+    "rawMessage": "Standard DNS resolution query for registry.npmjs.org"
+  },
+  {
+    "id": "EVT-4001",
+    "event_id": "EVT-4001",
+    "timestamp": "2026-11-30T08:15:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "logon_success",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "finance-analyst",
+    "sourceIp": "10.0.4.11",
+    "source_ip": "10.0.4.11",
+    "hostname": "WKS-FIN-02",
+    "details": {
+      "authProtocol": "Kerberos",
+      "mfaVerified": true
+    },
+    "description": "Finance workstation logon for finance-analyst",
+    "rawMessage": "Finance workstation logon for finance-analyst"
   },
   {
     "id": "EVT-4002",
+    "event_id": "EVT-4002",
+    "timestamp": "2026-11-30T08:20:10Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "finance-analyst",
+    "sourceIp": "10.0.4.11",
+    "source_ip": "10.0.4.11",
+    "hostname": "WKS-FIN-02",
+    "details": {
+      "processName": "excel.exe"
+    },
+    "description": "Microsoft Excel opened by finance-analyst",
+    "rawMessage": "Microsoft Excel opened by finance-analyst"
+  },
+  {
+    "id": "EVT-4003",
+    "event_id": "EVT-4003",
+    "timestamp": "2026-11-30T08:25:30Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "InternalFileShareRead",
+    "action": "smb_read",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "finance-analyst",
+    "sourceIp": "10.0.4.11",
+    "destinationIp": "10.0.4.2",
+    "hostname": "FS-SHARED-02",
+    "details": {
+      "sharePath": "\\\\FS-SHARED-02\\PublicReports\\Q4_Summary.xlsx",
+      "accessMask": "ReadData"
+    },
+    "description": "Standard read of public quarterly report",
+    "rawMessage": "Standard read of public quarterly report"
+  },
+  {
+    "id": "EVT-5001",
+    "event_id": "EVT-5001",
+    "timestamp": "2026-11-30T06:45:00Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "CICDPipelineTrigger",
+    "action": "pipeline_start",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "devops-deployer",
+    "sourceIp": "10.0.50.5",
+    "source_ip": "10.0.50.5",
+    "hostname": "CI-RUNNER-03",
+    "details": {
+      "pipelineName": "sentinelx-frontend-build",
+      "branch": "main"
+    },
+    "description": "Scheduled CI build executed by devops-deployer",
+    "rawMessage": "Scheduled CI build executed by devops-deployer"
+  },
+  {
+    "id": "EVT-5002",
+    "event_id": "EVT-5002",
+    "timestamp": "2026-11-30T06:50:00Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ContainerDeploy",
+    "action": "container_run",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "devops-deployer",
+    "sourceIp": "10.0.50.5",
+    "source_ip": "10.0.50.5",
+    "hostname": "K8S-WORKER-01",
+    "details": {
+      "image": "nginx:alpine",
+      "namespace": "production"
+    },
+    "description": "Nginx pod rolling deployment",
+    "rawMessage": "Nginx pod rolling deployment"
+  },
+  {
+    "id": "EVT-5003",
+    "event_id": "EVT-5003",
+    "timestamp": "2026-11-30T06:55:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "HealthCheckHTTP",
+    "action": "http_get",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "10.0.0.1",
+    "source_ip": "10.0.0.1",
+    "hostname": "LB-EXTERNAL-01",
+    "details": {
+      "statusCode": 200,
+      "endpoint": "/healthz"
+    },
+    "description": "Load balancer health check probe OK",
+    "rawMessage": "Load balancer health check probe OK"
+  },
+  {
+    "id": "EVT-6001",
+    "event_id": "EVT-6001",
+    "timestamp": "2026-11-30T09:25:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "logon_success",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "eng-lead",
+    "sourceIp": "10.0.1.5",
+    "source_ip": "10.0.1.5",
+    "hostname": "WKS-ENG-01",
+    "details": {
+      "authProtocol": "SAML",
+      "mfaVerified": true
+    },
+    "description": "Corporate SSO login for eng-lead",
+    "rawMessage": "Corporate SSO login for eng-lead"
+  },
+  {
+    "id": "EVT-6002",
+    "event_id": "EVT-6002",
+    "timestamp": "2026-11-30T09:28:10Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "eng-lead",
+    "sourceIp": "10.0.1.5",
+    "source_ip": "10.0.1.5",
+    "hostname": "WKS-ENG-01",
+    "details": {
+      "processName": "slack.exe"
+    },
+    "description": "Slack desktop client launch",
+    "rawMessage": "Slack desktop client launch"
+  },
+  {
+    "id": "EVT-6003",
+    "event_id": "EVT-6003",
+    "timestamp": "2026-11-30T09:30:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "OutboundHTTP",
+    "action": "network_connect",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "eng-lead",
+    "sourceIp": "10.0.1.5",
+    "destinationIp": "52.84.150.12",
+    "hostname": "WKS-ENG-01",
+    "details": {
+      "destinationDomain": "api.slack.com",
+      "port": 443
+    },
+    "description": "Slack API WebSocket heartbeat",
+    "rawMessage": "Slack API WebSocket heartbeat"
+  },
+  {
+    "id": "EVT-7001",
+    "event_id": "EVT-7001",
+    "timestamp": "2026-11-30T09:35:10Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "action": "ssh_auth_fail",
+    "status": "failure",
+    "severity": "LOW",
+    "username": "root",
+    "sourceIp": "103.251.167.20",
+    "source_ip": "103.251.167.20",
+    "hostname": "BASTION-EXT-01",
+    "details": {
+      "authProtocol": "SSH",
+      "port": 22
+    },
+    "description": "SSH password rejected for root from 103.251.167.20 (PermitRootLogin=no)",
+    "rawMessage": "SSH password rejected for root from 103.251.167.20 (PermitRootLogin=no)"
+  },
+  {
+    "id": "EVT-7002",
+    "event_id": "EVT-7002",
     "timestamp": "2026-11-30T09:35:12Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
+    "action": "ssh_auth_fail",
+    "status": "failure",
     "severity": "LOW",
     "username": "admin",
     "sourceIp": "103.251.167.20",
+    "source_ip": "103.251.167.20",
     "hostname": "BASTION-EXT-01",
     "details": {
       "authProtocol": "SSH",
       "failureReason": "BadKey",
       "port": 22
     },
+    "description": "SSH key rejected for admin from 103.251.167.20",
     "rawMessage": "SSH key rejected for admin from 103.251.167.20"
   },
   {
-    "id": "EVT-4003",
+    "id": "EVT-7003",
+    "event_id": "EVT-7003",
     "timestamp": "2026-11-30T09:35:15Z",
     "category": "AUTHENTICATION",
     "eventType": "FailedLogin",
-    "severity": "MEDIUM",
+    "action": "ssh_auth_fail",
+    "status": "failure",
+    "severity": "LOW",
     "username": "ubuntu",
     "sourceIp": "103.251.167.20",
+    "source_ip": "103.251.167.20",
     "hostname": "BASTION-EXT-01",
     "details": {
       "authProtocol": "SSH",
       "failureReason": "BadPassword",
       "port": 22
     },
+    "description": "SSH password rejected for ubuntu from 103.251.167.20",
     "rawMessage": "SSH password rejected for ubuntu from 103.251.167.20"
   },
   {
-    "id": "EVT-4004",
+    "id": "EVT-7004",
+    "event_id": "EVT-7004",
     "timestamp": "2026-11-30T09:36:00Z",
     "category": "NETWORK_TRAFFIC",
     "eventType": "PortScanDetected",
+    "action": "port_scan",
+    "status": "failure",
     "severity": "MEDIUM",
     "username": "anonymous",
     "sourceIp": "103.251.167.20",
+    "source_ip": "103.251.167.20",
     "hostname": "BASTION-EXT-01",
     "details": {
       "probedPorts": [21, 22, 23, 80, 443, 3389, 8080],
-      "scanType": "SYN Stealth Scan",
-      "packetsPerSecond": 450
+      "scanType": "SYN Stealth Scan"
     },
+    "description": "Port scan sweep detected on BASTION-EXT-01 originating from 103.251.167.20",
     "rawMessage": "Port scan sweep detected on BASTION-EXT-01 originating from 103.251.167.20"
+  },
+  {
+    "id": "EVT-8001",
+    "event_id": "EVT-8001",
+    "timestamp": "2026-11-30T07:45:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "vpn_login",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "rachel.green",
+    "sourceIp": "172.16.5.100",
+    "source_ip": "172.16.5.100",
+    "hostname": "VPN-GW-01",
+    "details": {
+      "vpnClient": "OpenVPN",
+      "assignedIp": "10.8.0.45"
+    },
+    "description": "Corporate VPN connection authenticated for rachel.green",
+    "rawMessage": "Corporate VPN connection authenticated for rachel.green"
+  },
+  {
+    "id": "EVT-8002",
+    "event_id": "EVT-8002",
+    "timestamp": "2026-11-30T07:50:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "IntranetBrowsing",
+    "action": "http_get",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "rachel.green",
+    "sourceIp": "10.8.0.45",
+    "source_ip": "10.8.0.45",
+    "hostname": "PORTAL-CORP-01",
+    "details": {
+      "path": "/hr/benefits"
+    },
+    "description": "Intranet portal navigation to /hr/benefits",
+    "rawMessage": "Intranet portal navigation to /hr/benefits"
+  },
+  {
+    "id": "EVT-8003",
+    "event_id": "EVT-8003",
+    "timestamp": "2026-11-30T07:55:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "sso_auth",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "monica.geller",
+    "sourceIp": "10.0.3.15",
+    "source_ip": "10.0.3.15",
+    "hostname": "WKS-OPS-03",
+    "details": {
+      "idp": "Okta"
+    },
+    "description": "SSO authentication for monica.geller",
+    "rawMessage": "SSO authentication for monica.geller"
+  },
+  {
+    "id": "EVT-8004",
+    "event_id": "EVT-8004",
+    "timestamp": "2026-11-30T08:00:00Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "monica.geller",
+    "sourceIp": "10.0.3.15",
+    "source_ip": "10.0.3.15",
+    "hostname": "WKS-OPS-03",
+    "details": {
+      "processName": "jira-client.exe"
+    },
+    "description": "Jira ticketing client started",
+    "rawMessage": "Jira ticketing client started"
+  },
+  {
+    "id": "EVT-8005",
+    "event_id": "EVT-8005",
+    "timestamp": "2026-11-30T08:05:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "OutboundHTTP",
+    "action": "http_post",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "monica.geller",
+    "sourceIp": "10.0.3.15",
+    "source_ip": "10.0.3.15",
+    "hostname": "WKS-OPS-03",
+    "details": {
+      "destinationDomain": "atlassian.net",
+      "port": 443
+    },
+    "description": "Ticket update submitted via Jira API",
+    "rawMessage": "Ticket update submitted via Jira API"
+  },
+  {
+    "id": "EVT-9001",
+    "event_id": "EVT-9001",
+    "timestamp": "2026-11-30T08:10:00Z",
+    "category": "FILE_INTEGRITY",
+    "eventType": "AntivirusScanComplete",
+    "action": "scan_complete",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "127.0.0.1",
+    "source_ip": "127.0.0.1",
+    "hostname": "WKS-FIN-02",
+    "details": {
+      "scannedFiles": 14205,
+      "threatsFound": 0
+    },
+    "description": "Scheduled antivirus scan finished: 0 threats detected",
+    "rawMessage": "Scheduled antivirus scan finished: 0 threats detected"
+  },
+  {
+    "id": "EVT-9002",
+    "event_id": "EVT-9002",
+    "timestamp": "2026-11-30T08:15:00Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "CloudTrailLogDelivered",
+    "action": "s3_put_object",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "aws-cloudtrail-svc",
+    "sourceIp": "54.239.28.85",
+    "source_ip": "54.239.28.85",
+    "hostname": "AWS-LOG-STORE",
+    "details": {
+      "bucket": "sentinelx-audit-logs",
+      "key": "cloudtrail/2026/11/30/digest.json.gz"
+    },
+    "description": "Routine CloudTrail audit log chunk archived in S3",
+    "rawMessage": "Routine CloudTrail audit log chunk archived in S3"
+  },
+  {
+    "id": "EVT-9003",
+    "event_id": "EVT-9003",
+    "timestamp": "2026-11-30T08:20:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "KerberosTicketRenewed",
+    "action": "ticket_renew",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "sarah.connor",
+    "sourceIp": "10.0.1.20",
+    "source_ip": "10.0.1.20",
+    "hostname": "DC-CORE-01",
+    "details": {
+      "ticketType": "TGT",
+      "lifetimeHours": 10
+    },
+    "description": "Standard Kerberos TGT ticket renewal for sarah.connor",
+    "rawMessage": "Standard Kerberos TGT ticket renewal for sarah.connor"
+  },
+  {
+    "id": "EVT-9004",
+    "event_id": "EVT-9004",
+    "timestamp": "2026-11-30T08:25:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "NTPTimeSync",
+    "action": "ntp_sync",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "10.0.1.20",
+    "destinationIp": "10.0.0.2",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "ntpServer": "10.0.0.2",
+      "offsetMs": 0.4
+    },
+    "description": "Internal NTP time synchronized with core domain controller",
+    "rawMessage": "Internal NTP time synchronized with core domain controller"
+  },
+  {
+    "id": "EVT-9005",
+    "event_id": "EVT-9005",
+    "timestamp": "2026-11-30T08:30:00Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "WindowsUpdateCheck",
+    "action": "wsus_check",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "127.0.0.1",
+    "source_ip": "127.0.0.1",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "wsusServer": "wsus.internal.corp",
+      "pendingUpdates": 0
+    },
+    "description": "Daily WSUS patch compliance check: System up to date",
+    "rawMessage": "Daily WSUS patch compliance check: System up to date"
+  },
+  {
+    "id": "EVT-9006",
+    "event_id": "EVT-9006",
+    "timestamp": "2026-11-30T08:35:00Z",
+    "category": "FILE_INTEGRITY",
+    "eventType": "ConfigBackupCreated",
+    "action": "backup_write",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "backup-agent",
+    "sourceIp": "10.0.99.10",
+    "source_ip": "10.0.99.10",
+    "hostname": "DC-CORE-01",
+    "details": {
+      "target": "C:\\Windows\\System32\\config\\system.bak"
+    },
+    "description": "Scheduled system registry hive backup completed",
+    "rawMessage": "Scheduled system registry hive backup completed"
+  },
+  {
+    "id": "EVT-9007",
+    "event_id": "EVT-9007",
+    "timestamp": "2026-11-30T08:40:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "sso_auth",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "ross.geller",
+    "sourceIp": "10.0.2.14",
+    "source_ip": "10.0.2.14",
+    "hostname": "WKS-RES-05",
+    "details": {
+      "idp": "Okta"
+    },
+    "description": "Researcher portal authentication for ross.geller",
+    "rawMessage": "Researcher portal authentication for ross.geller"
+  },
+  {
+    "id": "EVT-9008",
+    "event_id": "EVT-9008",
+    "timestamp": "2026-11-30T08:42:00Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "ross.geller",
+    "sourceIp": "10.0.2.14",
+    "source_ip": "10.0.2.14",
+    "hostname": "WKS-RES-05",
+    "details": {
+      "processName": "python.exe",
+      "commandLine": "python.exe -m jupyter lab"
+    },
+    "description": "Jupyter Lab environment started by ross.geller",
+    "rawMessage": "Jupyter Lab environment started by ross.geller"
+  },
+  {
+    "id": "EVT-9009",
+    "event_id": "EVT-9009",
+    "timestamp": "2026-11-30T08:50:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "DatabaseQuery",
+    "action": "sql_query",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "ross.geller",
+    "sourceIp": "10.0.2.14",
+    "destinationIp": "10.0.10.5",
+    "hostname": "DB-ANALYTICS-01",
+    "details": {
+      "queryType": "SELECT",
+      "database": "research_data"
+    },
+    "description": "Standard read-only research dataset query executed",
+    "rawMessage": "Standard read-only research dataset query executed"
+  },
+  {
+    "id": "EVT-9010",
+    "event_id": "EVT-9010",
+    "timestamp": "2026-11-30T08:55:00Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "SSLCertificateVerified",
+    "action": "cert_check",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "system",
+    "sourceIp": "127.0.0.1",
+    "source_ip": "127.0.0.1",
+    "hostname": "LB-EXTERNAL-01",
+    "details": {
+      "certDomain": "*.sentinelx.internal",
+      "daysToExpiry": 84
+    },
+    "description": "Wildcard TLS certificate validity check: 84 days remaining",
+    "rawMessage": "Wildcard TLS certificate validity check: 84 days remaining"
+  },
+  {
+    "id": "EVT-9011",
+    "event_id": "EVT-9011",
+    "timestamp": "2026-11-30T09:00:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "action": "sso_auth",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "chandler.bing",
+    "sourceIp": "10.0.4.5",
+    "source_ip": "10.0.4.5",
+    "hostname": "WKS-PROC-01",
+    "details": {
+      "idp": "Okta"
+    },
+    "description": "Daily procurement workstation logon for chandler.bing",
+    "rawMessage": "Daily procurement workstation logon for chandler.bing"
+  },
+  {
+    "id": "EVT-9012",
+    "event_id": "EVT-9012",
+    "timestamp": "2026-11-30T09:05:00Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "action": "process_create",
+    "status": "success",
+    "severity": "INFORMATIONAL",
+    "username": "chandler.bing",
+    "sourceIp": "10.0.4.5",
+    "source_ip": "10.0.4.5",
+    "hostname": "WKS-PROC-01",
+    "details": {
+      "processName": "outlook.exe"
+    },
+    "description": "Microsoft Outlook opened by chandler.bing",
+    "rawMessage": "Microsoft Outlook opened by chandler.bing"
   }
 ]
