@@ -71,7 +71,14 @@ export const Investigations: React.FC<InvestigationsProps> = ({
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
 
   // Active section tab within Evidence Intelligence
-  const [intelTab, setIntelTab] = useState<'STORY' | 'EVIDENCE_VS_COUNTER' | 'GRAPH' | 'NEXT_STEPS'>('STORY');
+  const [intelTab, setIntelTab] = useState<'STORY' | 'EVIDENCE_VS_COUNTER' | 'GRAPH' | 'NEXT_STEPS'>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sub = params.get('subtab');
+    if (sub === 'counter') return 'EVIDENCE_VS_COUNTER';
+    if (sub === 'graph') return 'GRAPH';
+    if (sub === 'steps') return 'NEXT_STEPS';
+    return 'STORY';
+  });
 
   // Analyst Verdict Dialog Modal State
   const [verdictModalOpen, setVerdictModalOpen] = useState<boolean>(false);

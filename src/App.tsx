@@ -21,7 +21,31 @@ import {
 } from './security/security-engine';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavigationTab>('overview');
+  const getInitialTab = (): NavigationTab => {
+    const hash = window.location.hash.replace('#', '') as NavigationTab;
+    const validTabs: NavigationTab[] = ['overview', 'logs', 'alerts', 'investigations', 'threat-map', 'response'];
+    return validTabs.includes(hash) ? hash : 'overview';
+  };
+
+  const [activeTab, setActiveTabState] = useState<NavigationTab>(getInitialTab);
+
+  const setActiveTab = (tab: NavigationTab) => {
+    window.location.hash = tab;
+    setActiveTabState(tab);
+  };
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '') as NavigationTab;
+      const validTabs: NavigationTab[] = ['overview', 'logs', 'alerts', 'investigations', 'threat-map', 'response'];
+      if (validTabs.includes(hash)) {
+        setActiveTabState(hash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const [rawEvents, setRawEvents] = useState<SecurityEvent[]>(() => demoEventsJson as SecurityEvent[]);
   const [datasetName, setDatasetName] = useState<string>('demo-events.json');
   const [isDemoData, setIsDemoData] = useState<boolean>(true);
