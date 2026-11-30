@@ -1,0 +1,350 @@
+[
+  {
+    "id": "EVT-1001",
+    "timestamp": "2026-11-30T09:12:15Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "LOW",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "failureReason": "BadPassword",
+      "attemptCount": 1,
+      "geoCountry": "RO"
+    },
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
+  },
+  {
+    "id": "EVT-1002",
+    "timestamp": "2026-11-30T09:12:18Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "LOW",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "failureReason": "BadPassword",
+      "attemptCount": 2,
+      "geoCountry": "RO"
+    },
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BadPassword)"
+  },
+  {
+    "id": "EVT-1003",
+    "timestamp": "2026-11-30T09:12:22Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "MEDIUM",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "failureReason": "BadPassword",
+      "attemptCount": 3,
+      "geoCountry": "RO"
+    },
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (ThresholdExceeded)"
+  },
+  {
+    "id": "EVT-1004",
+    "timestamp": "2026-11-30T09:12:25Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "MEDIUM",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "failureReason": "BadPassword",
+      "attemptCount": 4,
+      "geoCountry": "RO"
+    },
+    "rawMessage": "Authentication failed for user alex.chen via Kerberos from 185.220.101.5 (BruteForceSignature)"
+  },
+  {
+    "id": "EVT-1005",
+    "timestamp": "2026-11-30T09:13:02Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "severity": "HIGH",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "hostname": "AUTH-SRV-01",
+    "details": {
+      "authProtocol": "Kerberos",
+      "mfaBypassed": true,
+      "clientOS": "Unknown/Linux",
+      "geoCountry": "RO"
+    },
+    "rawMessage": "Successful authentication for user alex.chen after multiple failed attempts from 185.220.101.5"
+  },
+  {
+    "id": "EVT-1006",
+    "timestamp": "2026-11-30T09:14:10Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "SuspiciousRemoteSession",
+    "severity": "HIGH",
+    "username": "alex.chen",
+    "sourceIp": "185.220.101.5",
+    "destinationIp": "10.0.4.15",
+    "hostname": "WKS-FIN-04",
+    "details": {
+      "protocol": "RDP",
+      "port": 3389,
+      "sessionType": "RemoteInteractive"
+    },
+    "rawMessage": "Inbound RDP session established from external IP 185.220.101.5 to workstation WKS-FIN-04 (alex.chen)"
+  },
+  {
+    "id": "EVT-1007",
+    "timestamp": "2026-11-30T09:15:45Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "SuspiciousProcessSpawn",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "hostname": "WKS-FIN-04",
+    "details": {
+      "parentProcess": "explorer.exe",
+      "processName": "powershell.exe",
+      "commandLine": "powershell.exe -NoP -NonI -W Hidden -Exec Bypass -Enc JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0...",
+      "processId": 4892,
+      "integrityLevel": "Medium"
+    },
+    "rawMessage": "Suspicious hidden encoded PowerShell execution detected on WKS-FIN-04 parented by explorer.exe"
+  },
+  {
+    "id": "EVT-1008",
+    "timestamp": "2026-11-30T09:16:30Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "CredentialAccessAttempt",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "hostname": "WKS-FIN-04",
+    "details": {
+      "targetProcess": "lsass.exe",
+      "toolName": "procdump64.exe",
+      "commandLine": "procdump64.exe -ma lsass.exe C:\\ProgramData\\lsass.dmp",
+      "grantedAccess": "0x1FFFFF"
+    },
+    "rawMessage": "Memory dump of lsass.exe initiated by procdump64.exe under alex.chen context on WKS-FIN-04"
+  },
+  {
+    "id": "EVT-1009",
+    "timestamp": "2026-11-30T09:17:15Z",
+    "category": "PRIVILEGE_USE",
+    "eventType": "PrivilegeEscalation",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "hostname": "DC-CORE-01",
+    "details": {
+      "targetGroup": "Domain Admins",
+      "elevatedPrivileges": ["SeDebugPrivilege", "SeTcbPrivilege", "SeBackupPrivilege"],
+      "action": "GroupMembershipModification"
+    },
+    "rawMessage": "User alex.chen added to high-privilege group Domain Admins on Primary Domain Controller DC-CORE-01"
+  },
+  {
+    "id": "EVT-1010",
+    "timestamp": "2026-11-30T09:18:22Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "C2BeaconDetected",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "destinationIp": "194.26.29.112",
+    "hostname": "WKS-FIN-04",
+    "details": {
+      "destinationPort": 8443,
+      "trafficProfile": "Sliver/CobaltStrike HTTP Beacon",
+      "beaconIntervalSec": 45,
+      "bytesSent": 34820,
+      "bytesReceived": 1024
+    },
+    "rawMessage": "Periodic encrypted beacon detected from 10.0.4.15 to known C2 server 194.26.29.112:8443"
+  },
+  {
+    "id": "EVT-1011",
+    "timestamp": "2026-11-30T09:19:05Z",
+    "category": "FILE_INTEGRITY",
+    "eventType": "DefenseEvasion",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "hostname": "DC-CORE-01",
+    "details": {
+      "commandLine": "vssadmin.exe delete shadows /all /quiet",
+      "targetService": "Volume Shadow Copy Service",
+      "impact": "RansomwarePrep"
+    },
+    "rawMessage": "Volume shadow copies purged via vssadmin.exe /all /quiet on DC-CORE-01"
+  },
+  {
+    "id": "EVT-1012",
+    "timestamp": "2026-11-30T09:19:40Z",
+    "category": "FILE_INTEGRITY",
+    "eventType": "MassFileModification",
+    "severity": "CRITICAL",
+    "username": "alex.chen",
+    "sourceIp": "10.0.4.15",
+    "hostname": "FS-SHARED-02",
+    "details": {
+      "filesAltered": 412,
+      "extensionAppended": ".sentinellock",
+      "path": "D:\\Shares\\Accounting\\*",
+      "entropyScore": 7.98
+    },
+    "rawMessage": "Mass high-entropy file rewrite in D:\\Shares\\Accounting (412 files renamed to .sentinellock)"
+  },
+  {
+    "id": "EVT-2001",
+    "timestamp": "2026-11-30T08:45:00Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "IAMPolicyAltered",
+    "severity": "HIGH",
+    "username": "dev-deployer-svc",
+    "sourceIp": "45.134.225.8",
+    "hostname": "AWS-PROD-US-EAST-1",
+    "details": {
+      "action": "AttachRolePolicy",
+      "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "role": "ecsTaskExecutionRole"
+    },
+    "rawMessage": "AdministratorAccess policy attached to ecsTaskExecutionRole by dev-deployer-svc from unapproved IP"
+  },
+  {
+    "id": "EVT-2002",
+    "timestamp": "2026-11-30T08:47:12Z",
+    "category": "CLOUD_AUDIT",
+    "eventType": "S3BucketPublicExposed",
+    "severity": "HIGH",
+    "username": "dev-deployer-svc",
+    "sourceIp": "45.134.225.8",
+    "hostname": "AWS-PROD-US-EAST-1",
+    "details": {
+      "bucketName": "sentinelx-customer-backups-2026",
+      "acl": "public-read-write"
+    },
+    "rawMessage": "S3 Bucket policy updated to allow public read/write on sentinelx-customer-backups-2026"
+  },
+  {
+    "id": "EVT-3001",
+    "timestamp": "2026-11-30T07:15:00Z",
+    "category": "AUTHENTICATION",
+    "eventType": "SuccessfulLogin",
+    "severity": "INFORMATIONAL",
+    "username": "sarah.connor",
+    "sourceIp": "10.0.1.20",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "authProtocol": "SAML2.0",
+      "idp": "Okta",
+      "mfaVerified": true
+    },
+    "rawMessage": "Standard single sign-on authentication OK for sarah.connor from corporate subnet 10.0.1.20"
+  },
+  {
+    "id": "EVT-3002",
+    "timestamp": "2026-11-30T07:30:10Z",
+    "category": "PROCESS_EXECUTION",
+    "eventType": "ProcessSpawn",
+    "severity": "INFORMATIONAL",
+    "username": "sarah.connor",
+    "sourceIp": "10.0.1.20",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "processName": "code.exe",
+      "parentProcess": "explorer.exe",
+      "commandLine": "code.exe ."
+    },
+    "rawMessage": "VS Code launched by sarah.connor on WKS-ENG-12"
+  },
+  {
+    "id": "EVT-3003",
+    "timestamp": "2026-11-30T08:00:22Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "OutboundHTTP",
+    "severity": "INFORMATIONAL",
+    "username": "sarah.connor",
+    "sourceIp": "10.0.1.20",
+    "destinationIp": "140.82.121.4",
+    "hostname": "WKS-ENG-12",
+    "details": {
+      "destinationDomain": "github.com",
+      "port": 443
+    },
+    "rawMessage": "HTTPS connection established to github.com (140.82.121.4:443)"
+  },
+  {
+    "id": "EVT-4001",
+    "timestamp": "2026-11-30T09:35:10Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "LOW",
+    "username": "root",
+    "sourceIp": "103.251.167.20",
+    "hostname": "BASTION-EXT-01",
+    "details": {
+      "authProtocol": "SSH",
+      "keyFingerprint": "invalid",
+      "port": 22
+    },
+    "rawMessage": "SSH password login rejected for root from 103.251.167.20 (PermitRootLogin=no)"
+  },
+  {
+    "id": "EVT-4002",
+    "timestamp": "2026-11-30T09:35:12Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "LOW",
+    "username": "admin",
+    "sourceIp": "103.251.167.20",
+    "hostname": "BASTION-EXT-01",
+    "details": {
+      "authProtocol": "SSH",
+      "failureReason": "BadKey",
+      "port": 22
+    },
+    "rawMessage": "SSH key rejected for admin from 103.251.167.20"
+  },
+  {
+    "id": "EVT-4003",
+    "timestamp": "2026-11-30T09:35:15Z",
+    "category": "AUTHENTICATION",
+    "eventType": "FailedLogin",
+    "severity": "MEDIUM",
+    "username": "ubuntu",
+    "sourceIp": "103.251.167.20",
+    "hostname": "BASTION-EXT-01",
+    "details": {
+      "authProtocol": "SSH",
+      "failureReason": "BadPassword",
+      "port": 22
+    },
+    "rawMessage": "SSH password rejected for ubuntu from 103.251.167.20"
+  },
+  {
+    "id": "EVT-4004",
+    "timestamp": "2026-11-30T09:36:00Z",
+    "category": "NETWORK_TRAFFIC",
+    "eventType": "PortScanDetected",
+    "severity": "MEDIUM",
+    "username": "anonymous",
+    "sourceIp": "103.251.167.20",
+    "hostname": "BASTION-EXT-01",
+    "details": {
+      "probedPorts": [21, 22, 23, 80, 443, 3389, 8080],
+      "scanType": "SYN Stealth Scan",
+      "packetsPerSecond": 450
+    },
+    "rawMessage": "Port scan sweep detected on BASTION-EXT-01 originating from 103.251.167.20"
+  }
+]
